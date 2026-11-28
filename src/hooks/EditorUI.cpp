@@ -926,17 +926,20 @@ void ETEditorUI::readjustDpadMenu(alpha::editor_tabs::EditorTab* node, float ava
     separatorRight->setPosition({rightStart, midY});
     separatorRight->setScale(scale);
 
-    auto dpadMenu = m_dpadMoveNode->getChildByID("dpad-menu");
-    auto leftBtn = dpadMenu->getChildByTag(5);
-    auto rightBtn = dpadMenu->getChildByTag(6);
+    auto dpadMenu = static_cast<DpadMenu*>(m_dpadMoveNode->getChildByID("dpad-menu"));
 
-    float centerBtns = (leftBtn->getPositionX() + rightBtn->getPositionX()) / 2.f;
-
-    dpadMenu->setAnchorPoint({centerBtns / dpadMenu->getContentWidth(), 0.5f});
     dpadMenu->ignoreAnchorPointForPosition(false);
     dpadMenu->setScale(scale);
-    dpadMenu->setContentHeight(toolbarHeight);
-    dpadMenu->setPosition({dpadX, midY});
+    dpadMenu->setContentSize({100.f, 80.f});
+    dpadMenu->setAnchorPoint({0.5f, 0.5f});
+    dpadMenu->setPosition({dpadX, midY + scale});
+    dpadMenu->m_dpadPoint = dpadMenu->getContentSize() / 2.f;
+
+    dpadMenu->m_leftArrow->setPosition({dpadMenu->m_leftArrow->getScaledContentWidth() / 2.f, dpadMenu->getContentHeight() / 2.f});
+    dpadMenu->m_rightArrow->setPosition({dpadMenu->getContentWidth() - dpadMenu->m_rightArrow->getScaledContentWidth() / 2.f, dpadMenu->getContentHeight() / 2.f});
+
+    dpadMenu->m_downArrow->setPosition({dpadMenu->getContentWidth() / 2.f, dpadMenu->m_downArrow->getScaledContentHeight() / 2.f});
+    dpadMenu->m_upArrow->setPosition({dpadMenu->getContentWidth() / 2.f, dpadMenu->getContentHeight() - dpadMenu->m_upArrow->getScaledContentHeight() / 2.f});
 
     m_dpadLabel->setPosition({dpadX, midY + 2.f * scale});
     m_dpadLabel->setScale(labelScale * scale);

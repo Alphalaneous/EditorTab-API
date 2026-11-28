@@ -1,3 +1,6 @@
+# 3.0.0-beta.7
+- Rebuild against updated bindings
+
 # 3.0.0-beta.6
 - Fix Dpad menu crash
 

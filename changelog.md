@@ -1,3 +1,6 @@
+# 3.0.0-beta.8
+- Add EditorTab::removeItemsByObjectIDs
+
 # 3.0.0-beta.7
 - Rebuild against updated bindings
 

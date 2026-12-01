@@ -659,10 +659,12 @@ void EditorTab::removeItem(cocos2d::CCNode* item) {
 }
 
 void EditorTab::removeItemByID(geode::ZStringView ID) {
+    auto items = getItems();
+    
     int idx = 0;
-    for (auto item : getItems()->asExt<CCNode>()) {
+    for (auto item : items->asExt<CCNode>()) {
         if (item->getID() == ID) {
-            getItems()->removeObjectAtIndex(idx);
+            items->removeObjectAtIndex(idx);
             reloadAllItems();
             return;
         }
@@ -671,10 +673,12 @@ void EditorTab::removeItemByID(geode::ZStringView ID) {
 }
 
 void EditorTab::removeItemByTag(int tag) {
+    auto items = getItems();
+
     int idx = 0;
-    for (auto item : getItems()->asExt<CCNode>()) {
+    for (auto item : items->asExt<CCNode>()) {
         if (item->getTag() == tag) {
-            getItems()->removeObjectAtIndex(idx);
+            items->removeObjectAtIndex(idx);
             reloadAllItems();
             return;
         }
@@ -683,16 +687,33 @@ void EditorTab::removeItemByTag(int tag) {
 }
 
 void EditorTab::removeItemByObjectID(int objectID) {
+    auto items = getItems();
+
     int idx = 0;
-    for (auto item : getItems()->asExt<CCNode>()) {
+    for (auto item : items->asExt<CCNode>()) {
         auto cmi = typeinfo_cast<CreateMenuItem*>(item);
         if (cmi && cmi->m_objectID == objectID) {
-            getItems()->removeObjectAtIndex(idx);
+            items->removeObjectAtIndex(idx);
             reloadAllItems();
             return;
         }
         idx++;
     }
+}
+
+void EditorTab::removeItemsByObjectIDs(std::unordered_set<int> objectIDs) {
+    auto items = getItems();
+
+    for (int i = items->count() - 1; i >= 0; i--) {
+        auto item = items->asExt<CCNode>()[i];
+        auto cmi = typeinfo_cast<CreateMenuItem*>(item);
+
+        if (cmi && objectIDs.contains(cmi->m_objectID)) {
+            items->removeObjectAtIndex(i);
+        }
+    }
+
+    reloadAllItems();
 }
 
 void EditorTab::insertItem(cocos2d::CCNode* item, unsigned int index) {

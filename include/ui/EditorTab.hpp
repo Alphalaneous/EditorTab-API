@@ -3,6 +3,7 @@
 #include <Geode/loader/EventExport.hpp>
 #include <Geode/binding/EditButtonBar.hpp>
 #include <Geode/ui/Layout.hpp>
+#include <unordered_set>
 #include "../api/Tab.hpp"
 #include "../api/ZImpl.hpp"
 
@@ -95,6 +96,9 @@ public:
 
     /// Remove an item if it is a CreateMenuItem with an object ID
     GEODE_EVENT_EXPORT_MEMBER(EditorTab, void, removeItemByObjectID, (int objectID), (this, objectID));
+
+    /// Remove items if it is a CreateMenuItem with a list of object IDs
+    GEODE_EVENT_EXPORT_MEMBER(EditorTab, void, removeItemsByObjectIDs, (std::unordered_set<int> objectIDs), (this, objectIDs));
 
     /// Insert an item at an index
     GEODE_EVENT_EXPORT_MEMBER(EditorTab, void, insertItem, (cocos2d::CCNode* item, unsigned int index), (this, item, index));

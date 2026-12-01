@@ -1,3 +1,6 @@
+# 3.0.0-beta.9
+- Fix broken 0 item EditButtonBars
+
 # 3.0.0-beta.8
 - Add EditorTab::removeItemsByObjectIDs
 

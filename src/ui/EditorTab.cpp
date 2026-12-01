@@ -426,8 +426,13 @@ void EditorTab::updatePages() {
     m_scrollLayer->m_pages->removeAllObjects();
     m_scrollLayer->m_page = m_impl->get()->m_page;
 
-    for (int i = 0; i < m_impl->get()->m_pageCount; i++) {
+    if (m_impl->get()->m_pageCount == 0) {
         m_scrollLayer->m_pages->addObject(CCNode::create());
+    }
+    else {
+        for (int i = 0; i < m_impl->get()->m_pageCount; i++) {
+            m_scrollLayer->m_pages->addObject(CCNode::create());
+        }
     }
 }
 
@@ -532,7 +537,17 @@ void EditorTab::loadFromItems_(CCArray* items, int columns, int rows, bool prese
 }
 
 void EditorTab::goToPage_(int page) {
-    if (m_impl->get()->m_itemless || m_impl->get()->m_pageCount == 0) return;
+    if (m_impl->get()->m_itemless) return;
+
+    if (m_impl->get()->m_pageCount == 0) {
+        m_impl->get()->m_page = 0;
+        m_impl->get()->m_navigationMenu->setVisible(false);
+        m_impl->get()->m_itemContainer->removeAllChildren();
+
+        updateDots();
+        m_scrollLayer->m_page = 0;
+        return;
+    }
 
     m_impl->get()->m_page = page;
 

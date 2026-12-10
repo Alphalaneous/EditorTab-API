@@ -212,6 +212,8 @@ void TabMenu::updateUI() {
         m_impl->get()->m_navigationMenu->updateLayout();
 
         updatePage();
+
+        setVisible(m_impl->get()->m_menu->getChildrenCount() > 1);
     }
 }
 

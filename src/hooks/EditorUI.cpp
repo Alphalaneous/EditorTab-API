@@ -515,10 +515,13 @@ bool ETEditorUI::init(LevelEditorLayer* editorLayer) {
     buildMode->show();
 
     auto tab = buildMode->getTabByIndex(m_editorLayer->m_level->m_lastBuildTab);
-    buildMode->switchTab(tab);
 
     if (tab) {
+        buildMode->switchTab(tab);
         tab->getNode()->goToPage(m_editorLayer->m_level->m_lastBuildPage);
+    }
+    else {
+        buildMode->switchTab("block");
     }
 
     return true;
@@ -754,6 +757,33 @@ void ETEditorUI::onPause(cocos2d::CCObject* sender) {
     m_editorLayer->m_level->m_lastBuildTab = currentTab->getIndex().unwrapOrDefault();
 }
 
+bool ETEditorUI::handleEditorAction(int action, bool down, double timestamp) {
+    bool wasDown = down;
+    if (action == 20112 || action == 20113) {
+        down = false;
+    }
+    auto ret = EditorUI::handleEditorAction(action, down, timestamp);
+    if (!wasDown) return ret;
+
+    auto mode = getCurrentMode();
+    if (!mode) return ret;
+
+    if (action == 20112) {
+        if (mode->previousTab()) {
+            EditorSFXManager::sharedState()->playAction(164);
+        }
+        return true;
+    }
+    if (action == 20113) {
+        if (mode->nextTab()) {
+            EditorSFXManager::sharedState()->playAction(164);
+        }
+        return true;
+    }
+
+    return ret;
+}
+
 void ETEditorUI::updateButtons() {
     EditorUI::updateButtons();
     updateSpecialTabVisibility();
@@ -762,11 +792,9 @@ void ETEditorUI::updateButtons() {
 void ETEditorUI::selectBuildTab(int tab) {
     EditorUI::selectBuildTab(tab);
 
-    // TODO figure out why sometimes other modes will switch to phantom tabs when using keybinds
     auto mode = getCurrentMode();
     if (!mode) return;
 
-    log::debug("Switching to tab index: {}", tab);
     mode->switchTab(mode->getTabByIndex(tab));
 }
 

@@ -89,6 +89,12 @@ public:
     /// Get the TabToggler the Tab is associated with
     GEODE_EVENT_EXPORT_MEMBER(Tab, alpha::editor_tabs::TabToggler*, getTabToggler, (), (this));
 
+    /// Hides the Tab from its Mode
+    GEODE_EVENT_EXPORT_MEMBER(Tab, void, setHidden, (bool hide), (this, hide));
+
+    /// Get the Tab's hidden state
+    GEODE_EVENT_EXPORT_MEMBER(Tab, bool, isHidden, (), (this));
+
     /// Removes this Tab from its Mode
     GEODE_EVENT_EXPORT_MEMBER(Tab, void, removeSelf, (), (this));
 

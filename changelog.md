@@ -1,3 +1,13 @@
+# 3.0.0
+- Fix editor opening to blank tab if the existing tab you were on no longer exists
+- Fixed tab menu's visibility when removing a tab when there are only 2 tabs on a mode
+- Fixed tab menu's visibility when adding a tab when there is only 1 tab on a mode
+- Fix Prev and Next Build Tab keybinds not working as expected
+- Add Mode::previousTab and Mode::nextTab to the API
+- Added the ability to hide a Tab without actually removing it from a Mode
+  - void Tab::setHidden(bool hide);
+  - bool Tab::isHidden();
+
 # 3.0.0-beta.9
 - Fix broken 0 item EditButtonBars
 

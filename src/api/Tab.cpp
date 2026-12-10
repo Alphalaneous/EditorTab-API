@@ -19,6 +19,7 @@ struct Tab::Impl : public ZImpl<Impl> {
     Ref<alpha::editor_tabs::TabToggler> m_toggler = nullptr;
 
     int m_priority = 0;
+    bool m_hidden = false;
 };
 
 void Tab::construct(geode::ZStringView ID, alpha::editor_tabs::EditorTab* node, cocos2d::CCNode* icon, int priority) {
@@ -74,6 +75,15 @@ void Tab::removeSelf() {
 
 void Tab::setMode(alpha::editor_tabs::Mode* mode) {
     m_impl->get()->m_mode = mode;
+}
+
+void Tab::setHidden(bool hide) {
+    m_impl->get()->m_hidden = hide;
+    m_impl->get()->m_mode->hideTab(this, hide);
+}
+
+bool Tab::isHidden() {
+    return m_impl->get()->m_hidden;
 }
 
 }

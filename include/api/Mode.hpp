@@ -45,6 +45,12 @@ public:
     /// Switches the Tab
     GEODE_EVENT_EXPORT_MEMBER(Mode, void, switchTab, (Tab* tab), (this, tab));
 
+    /// Goes to the previous Tab if there is one, else wraps around. Returns true if it could switch
+    GEODE_EVENT_EXPORT_MEMBER(Mode, bool, previousTab, (), (this));
+
+    /// Goes to the next Tab if there is one, else wraps around. Returns true if it could switch
+    GEODE_EVENT_EXPORT_MEMBER(Mode, bool, nextTab, (), (this));
+
     /// Gets the currently active Tab
     GEODE_EVENT_EXPORT_MEMBER(Mode, Tab*, getCurrentTab, (), (this));
 
@@ -92,8 +98,10 @@ protected:
     GEODE_EVENT_EXPORT_MEMBER(Mode, void, showMode, (), (this));
     GEODE_EVENT_EXPORT_MEMBER(Mode, void, hideMode, (), (this));
     GEODE_EVENT_EXPORT_MEMBER(Mode, void, updateTabSizes, (int rows, int columns), (this, rows, columns));
+    GEODE_EVENT_EXPORT_MEMBER(Mode, void, hideTab, (Tab* tab, bool hide), (this, tab, hide));
 
     friend class ::ETEditorUI;
+    friend class Tab;
 
     class Impl;
     std::unique_ptr<ZImpl<Impl>> m_impl;

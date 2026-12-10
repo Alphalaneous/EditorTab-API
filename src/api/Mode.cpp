@@ -16,6 +16,7 @@ struct Mode::Impl : public ZImpl<Mode::Impl> {
     std::string m_id = "";
     std::string m_currentTab = "";
     std::vector<std::shared_ptr<alpha::editor_tabs::Tab>> m_tabs{};
+    std::unordered_set<alpha::editor_tabs::Tab*> m_hiddenTabs{};
 };
 
 void Mode::construct(geode::ZStringView ID) {
@@ -44,11 +45,8 @@ alpha::editor_tabs::Tab* Mode::createTab(geode::ZStringView ID, alpha::editor_ta
     auto toggle = tab->getTabToggler();
     toggle->setID(fmt::format("{}-tab", ID));
 
-    auto editorTab = typeinfo_cast<alpha::editor_tabs::EditorTab*>(node);
-    if (editorTab) {
-        editorTab->setTab(tab.get());
-    }
-
+    node->setTab(tab.get());
+    
     if (editor->initialized()) {
         if (m_impl->get()->m_tabs.size() == 1) {
             m_impl->get()->m_currentTab = ID;
@@ -74,6 +72,38 @@ alpha::editor_tabs::Tab* Mode::createTab(geode::ZStringView ID, alpha::editor_ta
     return tab.get();
 }
 
+void Mode::hideTab(Tab* tab, bool hide) {
+    auto editor = ETEditorUI::get();
+
+    if (hide) {
+        m_impl->get()->m_hiddenTabs.insert(tab);
+
+        bool isCurrentTab = m_impl->get()->m_currentTab == tab->getID();
+
+        if (isCurrentTab) {
+            if (m_impl->get()->m_tabs.empty()) {
+                switchTab("");
+                return;
+            }
+
+            if (!previousTab()) {
+                switchTab("");
+            }
+        }
+
+        tab->getTabToggler()->removeFromParent();
+        editor->m_tabsMenu->updateLayout();
+    }
+    else {
+        m_impl->get()->m_hiddenTabs.erase(tab);
+
+        if (alpha::editor_tabs::getCurrentMode() == this) {
+            editor->m_tabsMenu->addChild(tab->getTabToggler());
+            editor->m_tabsMenu->updateLayout();
+        }
+    }
+}
+
 void Mode::removeTab(geode::ZStringView ID) {
     removeTab(getTab(ID));
 }
@@ -90,24 +120,15 @@ void Mode::removeTab(alpha::editor_tabs::Tab* tab) {
     tab->getNode()->removeFromParent();
     tab->getTabToggler()->removeFromParent();
 
-    editor->m_tabsMenu->updateLayout();
-
-    unsigned int prevIdx = 0;
-
     bool isCurrentTab = m_impl->get()->m_currentTab == tab->getID();
-
-    if (isCurrentTab) {
-        for (unsigned int i = 0; i < m_impl->get()->m_tabs.size(); i++) {
-            if (m_impl->get()->m_tabs[i].get()->getID() == tab->getID()) {
-                prevIdx = i;
-                break;
-            }
-        }
-    }
 
     std::erase_if(m_impl->get()->m_tabs, [tab] (const std::shared_ptr<alpha::editor_tabs::Tab>& t) {
         return t.get() == tab;
     });
+
+    m_impl->get()->m_hiddenTabs.erase(tab);
+
+    editor->m_tabsMenu->updateLayout();
 
     if (isCurrentTab) {
         if (m_impl->get()->m_tabs.empty()) {
@@ -115,8 +136,7 @@ void Mode::removeTab(alpha::editor_tabs::Tab* tab) {
             return;
         }
 
-        auto idx = std::clamp(prevIdx, 0u, static_cast<unsigned int>(m_impl->get()->m_tabs.size()) - 1);
-        switchTab(m_impl->get()->m_tabs[idx].get());
+        previousTab();
     }
 }
 
@@ -216,6 +236,44 @@ void Mode::switchTab(alpha::editor_tabs::Tab* tab) {
     }
 }
 
+bool Mode::previousTab() {
+    auto totalSize = m_impl->get()->m_tabs.size() - m_impl->get()->m_hiddenTabs.size();
+    if (totalSize <= 1) return false;
+
+    auto indexRes = getTabIndex(m_impl->get()->m_currentTab);
+    if (!indexRes) return false;
+
+    int index = indexRes.unwrap() - 1;
+    if (index == -1) {
+        index = m_impl->get()->m_tabs.size() - 1;
+    }
+
+    for (; m_impl->get()->m_hiddenTabs.contains(getTabByIndex(index)) && index >= 0; index--);
+
+    switchTab(index);
+
+    return true;
+}
+
+bool Mode::nextTab() {
+    auto totalSize = m_impl->get()->m_tabs.size() - m_impl->get()->m_hiddenTabs.size();
+    if (totalSize <= 1) return false;
+
+    auto indexRes = getTabIndex(m_impl->get()->m_currentTab);
+    if (!indexRes) return false;
+
+    int index = indexRes.unwrap() + 1;
+    if (index == m_impl->get()->m_tabs.size()) {
+        index = 0;
+    }
+
+    for (; m_impl->get()->m_hiddenTabs.contains(getTabByIndex(index)) && index < m_impl->get()->m_tabs.size(); index++);
+
+    switchTab(index);
+
+    return true;
+}
+
 void Mode::hideMode() {
     auto editor = ETEditorUI::get();
 
@@ -253,7 +311,6 @@ void Mode::showMode() {
 
     editor->m_selectedTab = getTabIndex(tab).unwrapOrDefault();
     editor->m_tabsMenu->updateLayout();
-    editor->m_tabsMenu->setVisible(m_impl->get()->m_tabs.size() > 1 && !editor->m_uiHidden);
 }
 
 void Mode::updateToggles() {
@@ -290,6 +347,7 @@ void Mode::removeAllTabs() {
     }
 
     m_impl->get()->m_tabs.clear();
+    m_impl->get()->m_hiddenTabs.clear();
 }
 
 void Mode::reloadAllTabs() {

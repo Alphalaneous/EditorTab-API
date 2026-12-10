@@ -65,6 +65,7 @@ class $modify(ETEditorUI, EditorUI) {
     void updateButtons();
     void updateSpecialTabVisibility();
     void onPause(cocos2d::CCObject* sender);
+    bool handleEditorAction(int action, bool down, double timestamp);
 
     void updateDpadMenuButtons();
 

@@ -1,3 +1,6 @@
+# 3.0.1
+- Fix tabs added and then hidden before init not being hidden properly
+
 # 3.0.0
 - Fix editor opening to blank tab if the existing tab you were on no longer exists
 - Fixed tab menu's visibility when removing a tab when there are only 2 tabs on a mode

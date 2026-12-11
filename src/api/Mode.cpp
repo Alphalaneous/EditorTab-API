@@ -92,6 +92,7 @@ void Mode::hideTab(Tab* tab, bool hide) {
         }
 
         tab->getTabToggler()->removeFromParent();
+        editor->m_tabsArray->removeObject(tab->getTabToggler());
         editor->m_tabsMenu->updateLayout();
     }
     else {
@@ -99,6 +100,7 @@ void Mode::hideTab(Tab* tab, bool hide) {
 
         if (alpha::editor_tabs::getCurrentMode() == this) {
             editor->m_tabsMenu->addChild(tab->getTabToggler());
+            editor->m_tabsArray->addObject(tab->getTabToggler());
             editor->m_tabsMenu->updateLayout();
         }
     }
@@ -298,11 +300,38 @@ void Mode::showMode() {
         auto toggle = tab->getTabToggler();
         toggle->toggleTab(false);
         toggle->removeFromParent();
-        editor->m_tabsMenu->addChild(toggle);
-        editor->m_tabsArray->addObject(toggle);
+
+        if (!m_impl->get()->m_hiddenTabs.contains(tab.get())) {
+            editor->m_tabsMenu->addChild(toggle);
+            editor->m_tabsArray->addObject(toggle);
+        }
     }
 
     auto tab = getCurrentTab();
+    if (!tab && !m_impl->get()->m_tabs.empty()) {
+        tab = m_impl->get()->m_tabs[0].get();
+        switchTab(tab);
+    }
+
+    if (m_impl->get()->m_hiddenTabs.contains(tab)) {
+        [&] {
+            auto totalSize = m_impl->get()->m_tabs.size() - m_impl->get()->m_hiddenTabs.size();
+            if (totalSize < 1) return;
+
+            auto indexRes = getTabIndex(tab);
+            if (!indexRes) return;
+
+            int index = indexRes.unwrap() + 1;
+            if (index == m_impl->get()->m_tabs.size()) {
+                index = 0;
+            }
+
+            for (; m_impl->get()->m_hiddenTabs.contains(getTabByIndex(index)) && index < m_impl->get()->m_tabs.size(); index++);
+
+            tab = getTabByIndex(index);
+            switchTab(tab);
+        }();
+    }
 
     if (tab) {
         tab->getNode()->setVisible(!editor->m_uiHidden);

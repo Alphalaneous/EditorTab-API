@@ -75,7 +75,7 @@ alpha::editor_tabs::Tab* Mode::createTab(geode::ZStringView ID, alpha::editor_ta
 void Mode::hideTab(Tab* tab, bool hide) {
     auto editor = ETEditorUI::get();
 
-    if (hide) {
+    if (hide && !m_impl->get()->m_hiddenTabs.contains(tab)) {
         m_impl->get()->m_hiddenTabs.insert(tab);
 
         bool isCurrentTab = m_impl->get()->m_currentTab == tab->getID();
@@ -95,7 +95,7 @@ void Mode::hideTab(Tab* tab, bool hide) {
         editor->m_tabsArray->removeObject(tab->getTabToggler());
         editor->m_tabsMenu->updateLayout();
     }
-    else {
+    else if (!hide && m_impl->get()->m_hiddenTabs.contains(tab)) {
         m_impl->get()->m_hiddenTabs.erase(tab);
 
         if (alpha::editor_tabs::getCurrentMode() == this) {

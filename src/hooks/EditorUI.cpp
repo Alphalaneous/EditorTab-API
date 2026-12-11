@@ -628,9 +628,17 @@ void ETEditorUI::setupCreateMenu() {
 }
 
 void ETEditorUI::createMoveMenu() {
-    m_fields->m_editMode->removeTab("edit");
     auto toolbarHeight = m_toolbarHeight;
     m_toolbarHeight = 90.f;
+
+    auto fields = m_fields.self();
+
+    auto editTab = fields->m_editMode->getTab("edit");
+    if (editTab) {
+        for (auto item : editTab->getNode()->getAllItems()->asExt<CCNode>()) {
+            item->removeFromParent();
+        }
+    }
 
     EditorUI::createMoveMenu();
     m_toolbarHeight = toolbarHeight;
@@ -1072,8 +1080,10 @@ void ETEditorUI::setupEditMode() {
 
     auto oldEditTab = fields->m_editMode->getTab("edit");
     Ref<alpha::editor_tabs::EditorTab> origEdit = nullptr;
+    bool wasHidden = false;
     if (oldEditTab) {
         origEdit = oldEditTab->getNode();
+        wasHidden = oldEditTab->isHidden();
     }
 
     fields->m_editMode->removeTab(oldEditTab);
@@ -1115,7 +1125,7 @@ void ETEditorUI::setupEditMode() {
 
         auto editTab = alpha::editor_tabs::EditorTab::create();
         tab = fields->m_editMode->createTab("edit", editTab, CCSprite::createWithSpriteFrameName("GJ_hammerIcon_001.png"), -1000);
-    
+
         m_dpadMoveNode->addEventListener(alpha::editor_tabs::Tab::UpdateTabVisibilityEvent(tab), [this] (alpha::editor_tabs::EditorTab* node, bool visible) {
             m_dpadMoveNode->setVisible(node->isVisible());
         });
@@ -1160,6 +1170,7 @@ void ETEditorUI::setupEditMode() {
 
         auto editTab = alpha::editor_tabs::EditorTab::create(bar->m_buttonArray, bar->m_tabIndex, bar->m_hasCreateItems);
         tab = fields->m_editMode->createTab("edit", editTab, CCSprite::createWithSpriteFrameName("GJ_hammerIcon_001.png"), -1000);
+        
         m_editButtonBar = editTab;
 
         m_editButtonBar->addEventListener(alpha::editor_tabs::Tab::TabLoadedEvent(tab), [this] (alpha::editor_tabs::EditorTab* node) {
@@ -1186,6 +1197,8 @@ void ETEditorUI::setupEditMode() {
     }
 
     alpha::editor_tabs::SetupMoveMenuEvent().send(tab);
+
+    tab->setHidden(wasHidden);
 }
 
 void ETEditorUI::setupDeleteMode() {

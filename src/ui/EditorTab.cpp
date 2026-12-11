@@ -45,6 +45,8 @@ struct EditorTab::Impl : public ZImpl<EditorTab::Impl> {
 
     int m_page = 0;
     int m_pageCount = 0;
+
+    bool m_lockEvents = false;
 };
 
 void EditorTab::construct() {
@@ -235,8 +237,12 @@ void EditorTab::setContentSize(const CCSize& contentSize) {
     if (!m_impl->get()->m_initialized) return;
 
     updateUI();
+    if (m_impl->get()->m_lockEvents) return;
+
+    m_impl->get()->m_lockEvents = true;
     alpha::editor_tabs::Tab::UpdateTabUIEvent(m_impl->get()->m_tab).send(this);
     alpha::editor_tabs::Tab::UpdateTabSizeEvent(m_impl->get()->m_tab).send(this, contentSize);
+    m_impl->get()->m_lockEvents = false;
 }
 
 void EditorTab::setPosition(const CCPoint& position) {

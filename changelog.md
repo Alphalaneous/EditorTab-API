@@ -1,3 +1,8 @@
+# 3.0.2
+- Fix recursion of UpdateTabSizeEvent and UpdateTabUIEvent if you set the size within the event itself
+- Fix a bug that would cause the clicks to be offset when switching between legacy and new move menus
+- Fix repeatedly unhiding a tab causing more of those tab's toggles to appear
+
 # 3.0.1
 - Fix tabs added and then hidden before init not being hidden properly
 

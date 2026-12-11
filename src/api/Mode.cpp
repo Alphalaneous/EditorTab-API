@@ -76,8 +76,6 @@ void Mode::hideTab(Tab* tab, bool hide) {
     auto editor = ETEditorUI::get();
 
     if (hide && !m_impl->get()->m_hiddenTabs.contains(tab)) {
-        m_impl->get()->m_hiddenTabs.insert(tab);
-
         bool isCurrentTab = m_impl->get()->m_currentTab == tab->getID();
 
         if (isCurrentTab) {
@@ -90,6 +88,8 @@ void Mode::hideTab(Tab* tab, bool hide) {
                 switchTab("");
             }
         }
+
+        m_impl->get()->m_hiddenTabs.insert(tab);
 
         tab->getTabToggler()->removeFromParent();
         editor->m_tabsArray->removeObject(tab->getTabToggler());
@@ -124,6 +124,10 @@ void Mode::removeTab(alpha::editor_tabs::Tab* tab) {
 
     bool isCurrentTab = m_impl->get()->m_currentTab == tab->getID();
 
+    if (isCurrentTab) {
+        previousTab();
+    }
+
     std::erase_if(m_impl->get()->m_tabs, [tab] (const std::shared_ptr<alpha::editor_tabs::Tab>& t) {
         return t.get() == tab;
     });
@@ -131,15 +135,6 @@ void Mode::removeTab(alpha::editor_tabs::Tab* tab) {
     m_impl->get()->m_hiddenTabs.erase(tab);
 
     editor->m_tabsMenu->updateLayout();
-
-    if (isCurrentTab) {
-        if (m_impl->get()->m_tabs.empty()) {
-            switchTab("");
-            return;
-        }
-
-        previousTab();
-    }
 }
 
 Tab* Mode::getTab(geode::ZStringView ID) {

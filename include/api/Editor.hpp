@@ -69,6 +69,9 @@ GEODE_EVENT_EXPORT(void, switchMode, (Mode* mode), (mode));
 /// Switch to a mode by ID
 GEODE_EVENT_EXPORT(void, switchMode, (geode::ZStringView ID), (ID));
 
+/// Force edit buttons to always be a specific width (Such as 32.f for square)
+GEODE_EVENT_EXPORT(void, forceEditButtonWidth, (std::optional<float> width), (width));
+
 /// Create an edit button that auto sizes properly for both the new Edit mode and Legacy
 GEODE_EVENT_EXPORT(CCMenuItemSpriteExtra*, createEditButton, (cocos2d::CCSprite* sprite, int bgType, geode::Function<void(CCMenuItemSpriteExtra* sender)> callback, cocos2d::CCPoint offset = {0.f, 0.f}), (sprite, bgType, std::move(callback), offset));
 

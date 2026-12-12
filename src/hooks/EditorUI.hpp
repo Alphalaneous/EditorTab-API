@@ -31,6 +31,8 @@ class $modify(ETEditorUI, EditorUI) {
         std::vector<std::shared_ptr<alpha::editor_tabs::Mode>> m_modes{};
         std::string m_currentMode = "";
 
+        std::optional<float> m_forcedEditButtonWidth = std::nullopt;
+
         ~Fields() {
             s_instance = nullptr;
         }
@@ -100,6 +102,8 @@ class $modify(ETEditorUI, EditorUI) {
 
     void reloadAllModes();
     void updateTabSizes(int rows, int columns);
+
+    void forceEditButtonWidth(std::optional<float> width);
 
     static constexpr std::array<std::string_view, 14> TabIDs {
         "block",

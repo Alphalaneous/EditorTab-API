@@ -885,6 +885,8 @@ Result<std::string_view> ETEditorUI::idForBuildTabIndex(unsigned int index) {
 
 // this is ugly cuz rob did it ugly and I am replicating his ugliness
 void ETEditorUI::readjustDpadMenu(alpha::editor_tabs::EditorTab* node, float availableWidth) {
+    auto fields = m_fields.self();
+
     constexpr float toolbarHeight = 90.f;
     constexpr float labelScale = 0.45f;
     constexpr float buttonPadding = 8.f;
@@ -916,6 +918,10 @@ void ETEditorUI::readjustDpadMenu(alpha::editor_tabs::EditorTab* node, float ava
     float offset = 99.f * scale;
 
     float btnWidth = std::max((halfWidth - padding) * 2.f - buttonPadding, 32.f);
+    if (fields->m_forcedEditButtonWidth) {
+        btnWidth = fields->m_forcedEditButtonWidth.value();
+    }
+
     float widthGap = (btnWidth + buttonPadding) * 0.575f + 4.f;
 
     float dpadX = 0.f;
@@ -986,7 +992,6 @@ void ETEditorUI::readjustDpadMenu(alpha::editor_tabs::EditorTab* node, float ava
     stepsMenu->setScale(scale);
     stepsMenu->setPosition({stepsCenter, midY});
 
-    auto fields = m_fields.self();
     fields->m_editScrollLayer->setScale(scale);
     fields->m_editScrollLayer->setPosition({editCenter, midY});
 
@@ -1060,12 +1065,14 @@ void ETEditorUI::updateDpadMenuButtons() {
 
 void ETEditorUI::fixButtonWidths() {
     auto fields = m_fields.self();
+    auto width = fields->m_forcedEditButtonWidth ? fields->m_forcedEditButtonWidth.value() : 32.f;
+
     for (auto item : fields->m_editButtons->asExt<CCNode>()) {
         auto btnSprite = item->getChildByType<ButtonSprite>();
         if (!btnSprite) continue;
 
-        btnSprite->m_width = 32.f;
-        btnSprite->m_minWidth = 32.f;
+        btnSprite->m_width = width;
+        btnSprite->m_minWidth = width;
         btnSprite->updateSpriteBGSize();
     }
 
@@ -1456,4 +1463,11 @@ alpha::editor_tabs::Tab* ETEditorUI::getTabByNode(alpha::editor_tabs::EditorTab*
     }
     
     return nullptr;
+}
+
+void ETEditorUI::forceEditButtonWidth(std::optional<float> width) {
+    auto fields = m_fields.self();
+    fields->m_forcedEditButtonWidth = width;
+
+
 }

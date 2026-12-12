@@ -1,3 +1,6 @@
+# 3.0.3
+- Add `alpha::editor_tabs::forceEditButtonWidth(std::optional<float> width)` to force the width of the edit buttons to a specific value
+
 # 3.0.2
 - Fix recursion of UpdateTabSizeEvent and UpdateTabUIEvent if you set the size within the event itself
 - Fix a bug that would cause the clicks to be offset when switching between legacy and new move menus

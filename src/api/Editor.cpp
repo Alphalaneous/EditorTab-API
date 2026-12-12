@@ -90,4 +90,8 @@ CCMenuItemSpriteExtra* createEditButton(cocos2d::CCSprite* sprite, int bgType, g
     return button;
 }
 
+void forceEditButtonWidth(std::optional<float> width) {
+    ETEditorUI::get()->forceEditButtonWidth(width);
+}
+
 }

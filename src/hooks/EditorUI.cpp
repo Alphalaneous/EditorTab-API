@@ -1469,5 +1469,13 @@ void ETEditorUI::forceEditButtonWidth(std::optional<float> width) {
     auto fields = m_fields.self();
     fields->m_forcedEditButtonWidth = width;
 
+    if (m_dpadMoveNode) {
+        auto editTab = fields->m_editMode->getTab("edit");
+        auto node = editTab->getNode();
 
+        readjustDpadMenu(node, node->getContentWidth());
+    }
+    else if (m_editButtonBar) {
+        fixButtonWidths();
+    }
 }

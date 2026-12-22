@@ -14,6 +14,11 @@
 
 namespace alpha::editor_tabs {
 
+struct CreateTabItem {
+    int id;
+    int background;
+};
+
 /// Vanilla modes
 static const std::string Build = "robtop.geometry-dash/build";
 static const std::string Edit = "robtop.geometry-dash/edit";
@@ -74,6 +79,12 @@ GEODE_EVENT_EXPORT(void, forceEditButtonWidth, (std::optional<float> width), (wi
 
 /// Create an edit button that auto sizes properly for both the new Edit mode and Legacy
 GEODE_EVENT_EXPORT(CCMenuItemSpriteExtra*, createEditButton, (cocos2d::CCSprite* sprite, int bgType, geode::Function<void(CCMenuItemSpriteExtra* sender)> callback, cocos2d::CCPoint offset = {0.f, 0.f}), (sprite, bgType, std::move(callback), offset));
+
+/// Get create objects for vanilla tabs
+GEODE_EVENT_EXPORT(std::span<alpha::editor_tabs::CreateTabItem const>, getCreateObjects, (geode::ZStringView tabId), (tabId));
+
+/// Get all create objects for vanilla tabs
+GEODE_EVENT_EXPORT(std::vector<std::span<alpha::editor_tabs::CreateTabItem const>>, getAllCreateObjects, (), ());
 
 /// Event sent when all tabs are finished initializing in EditorUI::init
 class AllTabsInitializedEvent : public geode::Event<AllTabsInitializedEvent, bool()> {

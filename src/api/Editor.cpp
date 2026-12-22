@@ -94,4 +94,12 @@ void forceEditButtonWidth(std::optional<float> width) {
     ETEditorUI::get()->forceEditButtonWidth(width);
 }
 
+std::span<alpha::editor_tabs::CreateTabItem const> getCreateObjects(geode::ZStringView tabId) {
+    return ETEditorUI::get()->getCreateObjects(tabId);
+}
+
+std::vector<std::span<alpha::editor_tabs::CreateTabItem const>> getAllCreateObjects() {
+    return ETEditorUI::get()->getAllCreateObjects();
+}
+
 }

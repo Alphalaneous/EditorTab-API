@@ -1,3 +1,6 @@
+# 3.0.4
+- Add `alpha::editor_tabs::getCreateObjects(geode::ZStringView tabId)` and `alpha::editor_tabs::getAllCreateObjects()`
+
 # 3.0.3
 - Add `alpha::editor_tabs::forceEditButtonWidth(std::optional<float> width)` to force the width of the edit buttons to a specific value
 

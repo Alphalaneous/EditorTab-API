@@ -5,12 +5,7 @@
 #include "../../include/api/Tab.hpp"
 #include "../../include/api/Editor.hpp"
 
-struct CreateTabItem {
-    int id;
-    int background;
-};
-
-constexpr std::array<CreateTabItem, 870> BlockTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 870> BlockTab = {{
     {   1, 4}, {  83, 4}, {   2, 4}, {   3, 4}, {   4, 4}, {   5, 4}, { 502, 4}, {   6, 4}, {   7, 4}, {  69, 4}, 
     {  70, 4}, {  71, 4}, {  72, 4}, {  73, 4}, {  74, 4}, {  75, 4}, {  76, 4}, {  77, 4}, {  78, 4}, {  80, 4}, 
     {  81, 4}, {  82, 4}, {  90, 4}, {  91, 4}, {  92, 4}, {  93, 4}, {  94, 4}, {  95, 4}, {  96, 4}, { 116, 4}, 
@@ -100,7 +95,7 @@ constexpr std::array<CreateTabItem, 870> BlockTab = {{
     { 859, 4}, { 861, 4}, { 862, 4}, { 863, 4}, { 891, 4}, { 893, 4}, { 894, 4}, {2895, 4}, {2896, 4}, {2897, 4}
 }};
 
-constexpr std::array<CreateTabItem, 55> OutlineTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 55> OutlineTab = {{
     { 467, 4}, { 468, 4}, { 469, 4}, { 470, 4}, { 471, 4}, {1338, 4}, {1339, 4}, { 472, 4}, { 473, 4}, { 474, 4}, 
     { 661, 4}, { 662, 4}, { 663, 4}, { 664, 4}, {1154, 4}, {1155, 4}, {1156, 4}, {1157, 4}, {1158, 4}, { 475, 4}, 
     {1210, 4}, {1202, 4}, {1203, 4}, {1204, 4}, {1209, 4}, {1205, 4}, {1206, 4}, {1207, 4}, {1208, 4}, {1227, 4}, 
@@ -109,7 +104,7 @@ constexpr std::array<CreateTabItem, 55> OutlineTab = {{
     {1341, 5}, {1342, 5}, {1343, 5}, {1344, 5}, {1345, 5}
 }};
 
-constexpr std::array<CreateTabItem, 144> SlopeTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 144> SlopeTab = {{
     {1743, 4}, {1744, 4}, {1745, 4}, {1746, 4}, { 305, 4}, { 307, 4}, {1747, 4}, {1748, 4}, {1749, 4}, {1750, 4}, 
     { 371, 4}, { 372, 4}, { 373, 4}, { 374, 4}, {1906, 4}, {1907, 4}, {1908, 4}, {1909, 4}, { 294, 4}, { 295, 4}, 
     { 296, 4}, { 297, 4}, { 326, 4}, { 327, 4}, { 328, 4}, { 329, 4}, { 349, 4}, { 351, 4}, { 762, 4}, { 763, 4}, 
@@ -127,7 +122,7 @@ constexpr std::array<CreateTabItem, 144> SlopeTab = {{
     {1015, 4}, {1016, 4}, {1017, 4}, {1018, 4}
 }};
 
-constexpr std::array<CreateTabItem, 45> HazardTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 45> HazardTab = {{
     {   8, 4}, {  39, 4}, { 103, 4}, { 392, 4}, { 216, 4}, { 217, 4}, { 218, 4}, { 458, 4}, { 144, 5}, { 205, 5}, 
     { 145, 5}, { 459, 5}, { 177, 4}, { 178, 4}, { 179, 4}, {1889, 4}, {1890, 4}, {1891, 4}, {1892, 4}, {1715, 4}, 
     {1719, 4}, {1720, 4}, {1721, 4}, { 135, 4}, {1711, 4}, {1712, 4}, {1713, 4}, {1714, 4}, {1717, 4}, {1718, 4}, 
@@ -135,7 +130,7 @@ constexpr std::array<CreateTabItem, 45> HazardTab = {{
     {1731, 4}, {1732, 4}, {1733, 4}, {3610, 4}, {3611, 4}
 }};
 
-constexpr std::array<CreateTabItem, 193> PerspectiveTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 193> PerspectiveTab = {{
     { 506, 4}, { 507, 4}, { 508, 4}, { 509, 4}, { 510, 4}, { 511, 4}, { 512, 4}, { 513, 4}, { 514, 4}, { 515, 4}, 
     { 516, 4}, { 517, 4}, { 518, 4}, { 519, 4}, { 520, 4}, { 521, 4}, { 522, 4}, { 523, 4}, { 524, 4}, { 525, 4}, 
     { 526, 4}, { 527, 4}, { 528, 4}, { 529, 4}, { 530, 4}, { 531, 4}, { 532, 4}, { 533, 4}, { 534, 4}, { 535, 4}, 
@@ -158,7 +153,7 @@ constexpr std::array<CreateTabItem, 193> PerspectiveTab = {{
     {1538, 4}, {1539, 4}, {1540, 4}
 }};
 
-constexpr std::array<CreateTabItem, 50> PortalTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 50> PortalTab = {{
     {  35, 4}, { 140, 4}, {1332, 4}, {  67, 4}, {3005, 4}, {  36, 4}, { 141, 4}, {1333, 4}, {  84, 4}, {1022, 4}, 
     {1330, 4}, {1704, 4}, {1751, 4}, {3004, 4}, {3027, 4}, {1594, 4}, {  10, 4}, {  11, 4}, {2926, 4}, {  12, 4}, 
     {  13, 4}, {  47, 4}, { 111, 4}, { 660, 4}, { 745, 4}, {1331, 4}, {1933, 4}, {  45, 4}, {  46, 4}, {  99, 4}, 
@@ -166,7 +161,7 @@ constexpr std::array<CreateTabItem, 50> PortalTab = {{
     {1334, 4}, {2063, 4}, { 914, 4}, {1755, 4}, {1813, 4}, {1829, 4}, {1859, 4}, {2866, 4}, {2069, 4}, {3645, 4}
 }};
 
-constexpr std::array<CreateTabItem, 152> MonsterTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 152> MonsterTab = {{
     {2065, 4}, {1586, 4}, {1700, 4}, { 918, 4}, {1327, 4}, {1328, 4}, {1584, 4}, {2012, 4}, { 919, 4}, {1050, 4}, 
     {1051, 4}, {1052, 4}, {3000, 4}, {3001, 4}, {3002, 4}, {1228, 4}, {1053, 4}, {1054, 4}, {1592, 4}, { 920, 4}, 
     { 923, 4}, { 924, 4}, { 921, 4}, {1582, 4}, {1583, 4}, {1591, 4}, {1593, 4}, {1849, 4}, {1850, 4}, {1851, 4}, 
@@ -185,7 +180,7 @@ constexpr std::array<CreateTabItem, 152> MonsterTab = {{
     {4211, 4}, {4300, 4}
 }};
 
-constexpr std::array<CreateTabItem, 1590> PixelTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 1590> PixelTab = {{
     {2083, 4}, {2084, 4}, {2085, 4}, {2086, 4}, {2087, 4}, {2088, 4}, {2089, 4}, {2078, 4}, {2079, 4}, {2080, 4}, 
     {2081, 4}, {2082, 4}, {2093, 4}, {2094, 4}, {2095, 4}, {2096, 4}, {2120, 4}, {2121, 4}, {2097, 4}, {2070, 4}, 
     {2071, 4}, {2072, 4}, {2073, 4}, {2074, 4}, {2075, 4}, {2076, 4}, {2092, 4}, {2077, 4}, {2090, 4}, {2091, 4}, 
@@ -347,7 +342,7 @@ constexpr std::array<CreateTabItem, 1590> PixelTab = {{
     {4364, 4}, {4365, 4}, {4366, 4}, {4367, 4}, {3092, 4}, {3093, 4}, {3094, 4}, {3095, 4}, {3096, 4}, {3097, 4}
 }};
 
-constexpr std::array<CreateTabItem, 150> CollectibleTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 150> CollectibleTab = {{
     {1329, 4}, {1275, 4}, {1276, 4}, {1587, 4}, {1588, 4}, {1589, 4}, {1590, 4}, {1598, 4}, {1599, 4}, {1614, 4}, 
     {3601, 4}, {4401, 4}, {4402, 4}, {4403, 4}, {4404, 4}, {4405, 4}, {4406, 4}, {4407, 4}, {4408, 4}, {4409, 4}, 
     {4410, 4}, {4411, 4}, {4412, 4}, {4413, 4}, {4414, 4}, {4415, 4}, {4416, 4}, {4417, 4}, {4418, 4}, {4419, 4}, 
@@ -365,7 +360,7 @@ constexpr std::array<CreateTabItem, 150> CollectibleTab = {{
     {4528, 4}, {4529, 4}, {4530, 4}, {4531, 4}, {4532, 4}, {4533, 4}, {4534, 4}, {4535, 4}, {4536, 4}, {4539, 4}
 }};
 
-constexpr std::array<CreateTabItem, 212> IconTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 212> IconTab = {{
     {3801, 4}, {3802, 4}, {3803, 4}, {3804, 4}, {3805, 4}, {3806, 4}, {3807, 4}, {3808, 4}, {3809, 4}, {3810, 4}, 
     {3811, 4}, {3812, 4}, {3813, 4}, {3814, 4}, {3815, 4}, {3816, 4}, {3817, 4}, {3818, 4}, {3819, 4}, {3820, 4}, 
     {3821, 4}, {3822, 4}, {3823, 4}, {3824, 4}, {3825, 4}, {3826, 4}, {3827, 4}, {3828, 4}, {3829, 4}, {3830, 4}, 
@@ -390,7 +385,7 @@ constexpr std::array<CreateTabItem, 212> IconTab = {{
     {3658, 4}, {3659, 4}
 }};
 
-constexpr std::array<CreateTabItem, 241> DecoTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 241> DecoTab = {{
     {  41, 4}, { 110, 4}, { 106, 4}, { 107, 4}, { 498, 5}, { 499, 5}, { 129, 4}, { 130, 4}, { 131, 4}, { 128, 4}, 
     { 123, 4}, { 124, 4}, { 125, 4}, { 126, 4}, { 127, 4}, { 134, 4}, { 190, 4}, { 151, 4}, { 152, 4}, { 153, 4}, 
     { 225, 4}, { 226, 4}, { 500, 5}, { 501, 5}, { 229, 4}, { 230, 4}, { 237, 4}, { 238, 4}, { 239, 4}, { 240, 4}, 
@@ -418,7 +413,7 @@ constexpr std::array<CreateTabItem, 241> DecoTab = {{
     {1888, 5}
 }};
 
-constexpr std::array<CreateTabItem, 98> SawbladeTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 98> SawbladeTab = {{
     {1705, 4}, {1706, 4}, {1707, 4}, {1708, 4}, {1709, 4}, {1710, 4}, {1734, 4}, {1735, 4}, {1736, 4}, { 186, 4}, 
     { 187, 4}, { 188, 4}, { 740, 5}, { 741, 5}, { 742, 5}, { 678, 4}, { 679, 4}, { 680, 4}, {1619, 4}, {1620, 4}, 
     {1701, 4}, {1702, 4}, {1703, 4}, { 183, 4}, { 184, 4}, { 185, 4}, {  85, 4}, {  86, 4}, {  87, 4}, {  97, 4}, 
@@ -431,7 +426,7 @@ constexpr std::array<CreateTabItem, 98> SawbladeTab = {{
     { 494, 4}, { 133, 4}, { 136, 4}, { 150, 4}, { 236, 4}, { 497, 4}, { 495, 4}, { 496, 4}
 }};
 
-constexpr std::array<CreateTabItem, 127> TriggerTab = {{
+constexpr std::array<alpha::editor_tabs::CreateTabItem, 127> TriggerTab = {{
     {  31, 4}, { 899, 4}, { 901, 4}, {1616, 4}, {1006, 4}, {1007, 4}, {1049, 4}, {1268, 4}, {1346, 4}, {2067, 4}, 
     {1347, 4}, {1520, 4}, {1585, 4}, {3033, 4}, {1814, 4}, {3016, 4}, {3660, 4}, {3661, 4}, {3032, 4}, {3006, 4}, 
     {3007, 4}, {3008, 4}, {3009, 4}, {3010, 4}, {3011, 4}, {3012, 4}, {3013, 4}, {3014, 4}, {3015, 4}, {3024, 4}, 
@@ -451,7 +446,7 @@ struct CreateTab {
     int index;
     const char* icon;
     const char* id;
-    std::span<CreateTabItem const> items;
+    std::span<alpha::editor_tabs::CreateTabItem const> items;
 };
 
 constexpr std::array CreateTabs = {
@@ -1478,4 +1473,22 @@ void ETEditorUI::forceEditButtonWidth(std::optional<float> width) {
     else if (m_editButtonBar) {
         fixButtonWidths();
     }
+}
+
+std::span<alpha::editor_tabs::CreateTabItem const> ETEditorUI::getCreateObjects(geode::ZStringView tabId) {
+    for (const auto& createTab : CreateTabs) {
+        if (createTab.id != tabId) continue;
+        return createTab.items;
+    }
+    return {};
+}
+
+std::vector<std::span<alpha::editor_tabs::CreateTabItem const>> ETEditorUI::getAllCreateObjects() {
+    std::vector<std::span<alpha::editor_tabs::CreateTabItem const>> items{};
+
+    for (const auto& createTab : CreateTabs) {
+        items.push_back(createTab.items);
+    }
+
+    return items;
 }

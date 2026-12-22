@@ -4,6 +4,7 @@
 #include <Geode/modify/EditorUI.hpp>
 #include "../../include/api/Tab.hpp"
 #include "../../include/api/Mode.hpp"
+#include "../../include/api/Editor.hpp"
 
 using namespace geode::prelude;
 
@@ -104,6 +105,9 @@ class $modify(ETEditorUI, EditorUI) {
     void updateTabSizes(int rows, int columns);
 
     void forceEditButtonWidth(std::optional<float> width);
+
+    std::span<alpha::editor_tabs::CreateTabItem const> getCreateObjects(geode::ZStringView tabId);
+    std::vector<std::span<alpha::editor_tabs::CreateTabItem const>> getAllCreateObjects();
 
     static constexpr std::array<std::string_view, 14> TabIDs {
         "block",
